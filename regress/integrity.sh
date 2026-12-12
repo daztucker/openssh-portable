@@ -6,7 +6,7 @@ cp $OBJ/sshd_proxy $OBJ/sshd_proxy_bak
 
 # start after kex and corrupt at different offsets
 tries=10
-startoffset=6200
+startoffset=6300
 macs=`${SSH} -Q mac`
 # The following are not MACs, but ciphers with integrated integrity. They are
 # handled specially below.

@@ -9,17 +9,17 @@ on:
 jobs:
   Fuzzing:
     if: github.repository != 'openssh/openssh-portable-selfhosted'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
     - name: Build Fuzzers
       id: build
-      uses: google/oss-fuzz/infra/cifuzz/actions/build_fuzzers@b1836d5aed2e5aaae7f618ddd40bbcc477119825 # master
+      uses: daztucker/oss-fuzz/infra/cifuzz/actions/build_fuzzers@master # master
       with:
         oss-fuzz-project-name: 'openssh'
         dry-run: false
         language: c++
     - name: Run Fuzzers
-      uses: google/oss-fuzz/infra/cifuzz/actions/run_fuzzers@b1836d5aed2e5aaae7f618ddd40bbcc477119825 # master
+      uses: daztucker/oss-fuzz/infra/cifuzz/actions/run_fuzzers@master # master
       with:
         oss-fuzz-project-name: 'openssh'
         fuzz-seconds: 600
